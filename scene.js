@@ -12,10 +12,12 @@ function setup() {
 }
 
 function draw() {
+  background(bgColor);
   noStroke();
 
   let hours = (hour() - 1) % 6;
   let mins = minute();
+  let secs = second();
 
   // sun
   fill("#eee82a");
@@ -63,7 +65,7 @@ function draw() {
 
   // blades of grass
   fill("#135b20");
-  for (let i = 0; i < 59; i++) {
+  for (let i = 0; i < secs; i++) {
     x = i * grassWidth;
     let x2 = x + grassWidth;
     let x3 = x + (x2 - x) / 2;
