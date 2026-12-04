@@ -2,25 +2,27 @@ const width = 825;
 const height = 825;
 const bgColor = "#50b3d6"
 const rainbowColors = ["#e62134", "#e68c21", "#eed755", "#20e862", "#1e1ebf", "#a21ebf"];
-let x, y, hours, mins;
+let grassWidth;
 
 function setup() {
   createCanvas(width, height);
   background(bgColor);
+
+  grassWidth = round(width / 59);
 }
 
 function draw() {
   noStroke();
 
-  hours = (hour() - 1) % 6;
-  mins = minute();
+  let hours = (hour() - 1) % 6;
+  let mins = minute();
 
   // sun
   fill("#eee82a");
   circle(0, 0, 250);
 
   // clouds
-  x = map(mins, 0, 59, 0, width - 335);
+  let x = map(mins, 0, 59, 0, width - 335);
 
   fill("white");
 	circle(x + 135, 150, 50);
@@ -46,7 +48,7 @@ function draw() {
   // rainbow
   for (let i = -1; i < hours; i++) {
     x = map(i, -1, hours, 150, 0);
-    y = map(i, -1, hours, 150, 350);
+    let y = map(i, -1, hours, 150, 350);
 
     fill(rainbowColors[i + 1]);
     ellipse(width/2, height - x, width - y, 650);
@@ -58,4 +60,13 @@ function draw() {
   // grassy hill
   fill("#1d8f31");
   arc(width/2, height, width + 175, height/2, Math.PI, 0);
+
+  // blades of grass
+  fill("#135b20");
+  for (let i = 0; i < 59; i++) {
+    x = i * grassWidth;
+    let x2 = x + grassWidth;
+    let x3 = x + (x2 - x) / 2;
+    triangle(x, height, x2, height, x3, height - 65);
+  }
 }
