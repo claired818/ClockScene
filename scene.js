@@ -18,6 +18,28 @@ function draw() {
   fill("#eee82a");
   circle(0, 0, 250);
 
+  // clouds
+  fill("white");
+	circle(135, 150, 50);
+	circle(160, 125, 50);
+	circle(185, 150, 50);
+	fill(bgColor);
+	rect(0, 150, width, height);
+
+  fill("white");
+	circle(35, 225, 50);
+	circle(60, 200, 50);
+	circle(85, 225, 50);
+	fill(bgColor);
+	rect(0, 225, width, height);
+	
+	fill("white");
+	circle(250, 300, 50);
+	circle(275, 275, 50);
+	circle(300, 300, 50);
+	fill(bgColor);
+	rect(0, 300, width, height);
+
   // rainbow
   for (let i = -1; i < hours; i++) {
     x = map(i, -1, hours, 150, 0);
