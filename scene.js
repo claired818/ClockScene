@@ -2,7 +2,7 @@ const width = 825;
 const height = 825;
 const bgColor = "#50b3d6"
 const rainbowColors = ["#e62134", "#e68c21", "#eed755", "#20e862", "#1e1ebf", "#a21ebf"];
-let x, y, hours;
+let x, y, hours, mins;
 
 function setup() {
   createCanvas(width, height);
@@ -13,30 +13,33 @@ function draw() {
   noStroke();
 
   hours = (hour() - 1) % 6;
+  mins = minute();
 
   // sun
   fill("#eee82a");
   circle(0, 0, 250);
 
   // clouds
+  x = map(mins, 0, 59, 0, width - 335);
+
   fill("white");
-	circle(135, 150, 50);
-	circle(160, 125, 50);
-	circle(185, 150, 50);
+	circle(x + 135, 150, 50);
+	circle(x + 160, 125, 50);
+	circle(x + 185, 150, 50);
 	fill(bgColor);
 	rect(0, 150, width, height);
 
   fill("white");
-	circle(35, 225, 50);
-	circle(60, 200, 50);
-	circle(85, 225, 50);
+	circle(x + 35, 245, 50);
+	circle(x + 60, 220, 50);
+	circle(x + 85, 245, 50);
 	fill(bgColor);
-	rect(0, 225, width, height);
+	rect(0, 245, width, height);
 	
 	fill("white");
-	circle(250, 300, 50);
-	circle(275, 275, 50);
-	circle(300, 300, 50);
+	circle(x + 250, 300, 50);
+	circle(x + 275, 275, 50);
+	circle(x + 300, 300, 50);
 	fill(bgColor);
 	rect(0, 300, width, height);
 
